@@ -1,0 +1,57 @@
+{% extends 'base.html'%}
+
+{%block content %}
+
+
+<!-- Header-->
+        <header class="bg-dark py-5">
+            <div class="container px-4 px-lg-5 my-5">
+                <div class="text-center text-white">
+                    <h1 class="display-4 fw-bolder">Register</h1>
+                    <p class="lead fw-normal text-white-50 mb-0">Please enter your credentials to register.</p>
+                </div>
+            </div>
+        </header>
+
+
+        <div class ="container">
+            <div class="row "> 
+
+                <center>
+                
+                    <br/><br/>
+                    <div class="col-md-6 ">
+
+                        {% if form.errors %}
+                            <div class="alert alert-danger">
+                                <strong>Error!</strong> Please correct the errors below.
+                            </div>
+                        {% endif %}
+
+                        <form method="post" action="{% url 'register' %}">
+                            {% csrf_token %}
+                            {{ form }}
+                            <br/><br/>
+                            <button type="submit" class="btn btn-secondary">Register</button>
+                        </form>
+
+                        {% comment %} <form method="POST" action="{% url 'register' %}">
+                            {% csrf_token %}
+
+                            {{ form.as_p }}
+
+                            <br/><br/>
+                            <button type="submit" class="btn btn-secondary">Register</button>
+                        </form>   {% endcomment %}     
+
+                        <br/><br/>
+                        <br/><br/>
+                        <br/><br/>
+                    
+
+                    </div>
+
+                </center>
+            </div>
+
+{% endblock %}

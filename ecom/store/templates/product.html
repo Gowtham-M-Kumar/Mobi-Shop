@@ -1,0 +1,75 @@
+{% extends 'base.html'%}
+
+{%block content %}
+
+<div class ="container">
+    <br/>
+<div class="card mb-3" >
+  <div class="row g-0">
+    <div class="col-md-4">
+      <img src="{{product.image.url}}" class="img-fluid rounded-start" alt="...">
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <h5 class="card-title">{{ product.name }}</h5>
+        
+        <p class="card-text">{{ product.description }}</p>
+        <p class="card-text">{{ product.product_description }}</p>
+        <p class="card-text"><small class="text-body-secondary">{{ product.updated }}</small></p>
+        <br/>
+        <p class="card-text">
+            {% if product.is_sale %}
+                <strike>₹{{ product.price }}</strike> &nbsp; ₹{{ product.sale_price }}
+            {% else %}
+                ₹{{ product.price }}
+            {% endif %}
+        </p>
+
+        <a href="{% url 'home'  %}" class="btn btn-primary">
+            Go Back
+        </a>
+        
+        <br/><br/>
+
+        <form id="add-to-cart-form">
+            {% csrf_token %}
+            <input type="hidden" name="product_id" value="{{ product.id }}">
+            <div class="input-group mb-3" style="max-width: 200px;">
+                <input type="number" name="quantity" id="quantity" class="form-control" value="1" min="1">
+                <button type="submit" class="btn btn-secondary">Add to Cart</button>
+            </div>
+        </form>
+        <div id="cart-message"></div>
+
+    </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<br/><br/><br/><br/><br/><br/>
+
+<script>
+document.getElementById('add-to-cart-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var form = this;
+    var data = new FormData(form);
+    data.append('action', 'post');
+    fetch("{% url 'cart_add' %}", {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': form.querySelector('[name=csrfmiddlewaretoken]').value
+        },
+        body: data
+    })
+    .then(response => response.json())
+    .then(json => {
+        document.getElementById("cart-message").textContent = "Added to cart! Quantity: " + json.qty;
+    })
+    .catch(error => {
+        document.getElementById("cart-message").textContent = "Error adding to cart.";
+    });
+});
+</script>
+
+{% endblock %}

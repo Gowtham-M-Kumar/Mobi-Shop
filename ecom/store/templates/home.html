@@ -1,0 +1,110 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+        <!-- Header-->
+        <header class="bg-dark py-5">
+            <div class="container px-4 px-lg-5 my-5">
+                <div class="text-center text-white">
+                    <h1 class="display-4 fw-bolder">Shop For Mobiles</h1>
+                    <p class="lead fw-normal text-white-50 mb-0">In Style</p>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Messages -->
+        <div class="container mt-3">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+            
+            {% if request.GET.payment == 'success' %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle"></i> Payment completed successfully! Your order has been placed.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+        </div>
+        
+        <!-- Section-->
+        <section class="py-5">
+            <div class="container px-4 px-lg-5 mt-5">
+                <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+
+                    {% for product in products %}
+                        <div class="col mb-5">
+                            <div class="card h-100">
+                                {% if product.is_sale %}
+                                    <div class="badge bg-light text-black position-absolute" 
+                                    style="top: 0.5rem; right: 0.5rem">
+                                    Sale
+                                    </div>
+                                {% endif %}
+                                <!-- Product image-->
+                                <img class="card-img-top" src="{{ product.image.url }}" alt="..." />
+                            <!-- Product details-->
+                            <div class="card-body p-4">
+                                <div class="text-center">
+                                    <!-- Product name-->
+                                    <h5 class="fw-bolder">{{ product.name }}</h5>
+                                    <!-- Product price-->
+                                    {% if product.is_sale %}
+                                        <strike>
+                                            ₹{{ product.price }}
+                                        </strike>
+                                        &nbsp;
+                                        ₹{{ product.sale_price }}
+                                    {% else %}
+                                        ₹{{ product.price }} 
+                                    {% endif %}
+                                    <br/>
+                                    {{ product.description }}
+                                </div>
+                            </div>
+                            <!-- Product actions-->
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="text-center mb-2">
+                                    <a class="btn btn-outline-dark mt-auto mb-2" href="{% url 'product' product.id %}">View Product</a>
+                                </div>
+                                <form method="post" action="{% url 'cart_add' %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="product_id" value="{{ product.id }}">
+                                    <div class="input-group">
+                                        <input type="number" name="quantity" value="1" min="1" class="form-control" style="max-width: 70px;">
+                                        <button type="submit" class="btn btn-secondary">Add to Cart</button>
+                                    </div>
+                                    <input type="hidden" name="action" value="post">
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                </div>
+            </div>
+        </section>
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
